@@ -1,0 +1,37 @@
+cat /dev/null > ~/.bash_history && history -c && unset HISTFILE && exit
+
+02/
+├── Dockerfile
+├── package.json
+├── package-lock.json
+└── src/
+    └── index.js
+
+>>Step 1: Create a project folder
+
+mkdir 02
+cd 02
+
+>>Step 2: Install Node modules
+
+npm install
+
+>>Step 3: Build the image
+
+sudo docker build -t program-2 .
+
+>>Check that the image was created:
+
+sudo docker images
+
+>>Step 4: Run the container
+
+sudo docker run -d -p 3000:3000 --name pg2-container program-2
+
+>>Check that the container is running:
+
+sudo docker ps
+
+>>Step 5: Check the output
+
+http://localhost:3000
