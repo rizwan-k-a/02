@@ -35,3 +35,35 @@ sudo docker ps
 >>Step 5: Check the output
 
 http://localhost:3000
+
+----------------------------------------
+Ubuntu (git, Docker, minikube, kubectl)
+----------------------------------------
+
+>>Step 1: Clone the repo and install dependencies (generates package-lock.json)
+
+git clone https://github.com/rizwan-k-a/02.git
+cd 02
+npm install
+
+>>Step 2: Start Minikube with Docker driver and use Minikube's Docker daemon
+
+minikube start --driver=docker
+eval $(minikube docker-env)
+
+>>Step 3: Build the Docker image inside Minikube (use a non-latest tag so imagePullPolicy defaults to IfNotPresent)
+
+docker build -t program-2:v1 .
+
+>>Step 4: Deploy and expose with kubectl
+
+kubectl create deployment program-2 --image=program-2:v1 --port=3000
+kubectl expose deployment program-2 --type=NodePort --port=3000
+
+>>Step 5: Verify pods/service and access the app
+
+kubectl get pods
+kubectl get svc program-2
+minikube service program-2 --url
+# Or forward to localhost:3000:
+kubectl port-forward service/program-2 3000:3000
